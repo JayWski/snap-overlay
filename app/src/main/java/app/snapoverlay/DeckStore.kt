@@ -141,6 +141,15 @@ object DeckStore {
         lib.copy(decks = lib.decks.filter { it.id != id })
     }
 
+    /**
+     * A fresh deck code for the game, built from the deck's cards: "# (cost) Name" lines, the code
+     * and the game's note, with real line breaks. If a card isn't in the card list, just the code.
+     */
+    fun copyText(deck: Deck, db: CardDb): String {
+        val infos = deck.keys.map { db.find(it) }
+        return if (infos.all { it != null }) DeckCode.gameText(infos.filterNotNull()) else deck.code
+    }
+
     /** The deck's cards, cheapest first, with name/cost/power filled in. */
     fun cards(context: Context, deck: Deck): List<ShownCard> {
         val db = CardDb.get(context)

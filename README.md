@@ -10,7 +10,8 @@ purple **S** button appears over the game. Tap the **S** to open the panel.
   Pick the deck's name and folder, then **Save deck**.
 - **Decks.** Each deck shows its win/loss record. Inside a deck: **Won** / **Lost** after each
   match (with **Undo**), all 12 cards in two columns with cost and power, no scrolling (tap one when
-  you draw it to grey it out), **Reset**, **Copy code**, and under **More**: **Rename**, **Move**
+  you draw it to grey it out), **Reset**, **Copy code** (builds a fresh code from the deck's cards,
+  ready to paste into the game), and under **More**: **Rename**, **Move**
   (to another folder) and **Delete**.
 - **Closing.** **Quit** at the top of the panel, or drag the **S** onto the **✕** that appears at
   the bottom of the screen. **✕** in the panel just hides the panel.

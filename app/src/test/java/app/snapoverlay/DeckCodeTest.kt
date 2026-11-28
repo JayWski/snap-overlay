@@ -92,4 +92,21 @@ class DeckCodeTest {
         org.junit.Assert.assertTrue(db.released.any { it.name == "Lancelot" })
         org.junit.Assert.assertTrue(db.released.none { it.name.contains("Skill 01") })
     }
+
+    @Test fun copyCodeIsRebuiltCleanFromTheCards() {
+        for (text in listOf(arthurDeck, spiderDeck, thanosDeck)) {
+            val parsed = DeckCode.parse(text)!!
+            val deck = Deck(1, "Test", text, parsed.code, parsed.cards.map { it.key })
+            val copied = DeckStore.copyText(deck, db)
+            org.junit.Assert.assertFalse("no literal \\n", copied.contains("\\n"))
+            assertEquals(12, copied.lines().count { it.startsWith("# (") })
+            val again = DeckCode.parse(copied)!!
+            assertEquals(parsed.cards.map { it.key }.sorted(), again.cards.map { it.key }.sorted())
+        }
+    }
+
+    @Test fun copyCodeFallsBackToTheCodeForUnknownCards() {
+        val deck = Deck(1, "Test", "text", "QUJD", listOf("Zb4", "NtARlCrd9"))
+        assertEquals("QUJD", DeckStore.copyText(deck, db))
+    }
 }

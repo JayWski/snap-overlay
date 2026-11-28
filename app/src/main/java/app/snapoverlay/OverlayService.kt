@@ -604,8 +604,8 @@ class OverlayService : Service() {
 
     private fun copyDeck(deck: Deck) {
         val cm = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Deck code", deck.text))
-        toast("Deck code copied. In Marvel Snap, open your decks and use Paste/Import.")
+        cm.setPrimaryClip(ClipData.newPlainText("Deck code", DeckStore.copyText(deck, CardDb.get(this))))
+        toast("Deck code copied. In Marvel Snap, open your decks and paste/import the code.")
     }
 
     private fun renameDeckScreen(body: LinearLayout, deckId: Long) {
